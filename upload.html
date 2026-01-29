@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Your Cart</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="upload.html">Carts</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Items in Your Cart</h2>
+        <div id="cart-items"></div>
+        <h3 id="total"></h3>
+        <button onclick="checkout()">Proceed to Checkout</button>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Akumutima Market</p>
+    </footer>
+
+    <script>
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartContainer = document.getElementById("cart-items");
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = "<p>Your cart is empty</p>";
+                return;
+            }
+
+            cartContainer.innerHTML = "<ul>" + cart.map(item => {
+                total += parseInt(item.price);
+                return `<li>${item.name} - ${item.price}</li>`;
+            }).join("") + "</ul>";
+
+            document.getElementById("total").innerText = "Total: " + total + " rwf";
+        }
+
+        function checkout() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    let total = cart.reduce((sum, item) => sum + parseInt(item.price), 0);
+    let phone = prompt("Enter your phone number to pay via Mobile Money:");
+
+    if (!phone) {
+        alert("Phone number required for payment.");
+        return;
+    }
+
+    // Send data to backend (JSON format)
+    fetch("send-sms.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: phone, total: total, cart: cart })
+    })
+    .then(res => res.text())
+    .then(data => alert(data))
+    .catch(err => alert("Error: " + err));
+
+    // Optionally clear cart
+    localStorage.removeItem("cart");
+}
+        loadCart();
+    </script>
+</body>
+</html>

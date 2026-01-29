@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akumutima Market</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Akumutima Gift offer</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="upload.html">Carts</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Available Gift</h2>
+        <div class="gallery">
+            <div class="card">
+                <img src="images/watch1.webp" alt="Sample Image 1">
+                <p>Fossil</p>
+                <p>Price: 12000</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/watch2.jpg" alt="Sample Image 2">
+                <p>Sport watch</p>
+                <p>Price: 25000</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/agasoro.jpg" alt="Sample Image 3">
+                <p>Agasoro</p>
+                <p>Price: 15000</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/bracelle1.jpg" alt="Sample Image 4">
+                <p>bracelle</p>
+                <p>Price: 600</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/bracelle2.PNG" alt="Sample Image 4">
+                <p>Bracelet</p>
+                <p>Price: 12000</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/isarubeti.PNG" alt="Sample Image 4">
+                <p>Brace Trouser</p>
+                <p>Price: 13000</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/bracelle5.jpg" alt="Sample Image 4">
+                <p>Black Bracelet</p>
+                <p>Price: 12000</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/bracelet1.PNG" alt="Sample Image 4">
+                <p>Black Bracelet</p>
+                <p>Price: 12000</p>
+                <button>Buy Now</button>
+            </div>
+            <div class="card">
+                <img src="images/crystal gift.webp" alt="Sample Image 4">
+                <p>Crystal Gift</p>
+                <p>Price: 30000</p>
+                <button>Buy Now</button>
+            </div>
+
+
+
+            <!-- Add more images as needed -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Akumutima Market</p>
+    </footer>
+<script>
+    function addToCart(productName, price) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name: productName, price: price });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert(productName + " added to cart!");
+    }
+
+    document.querySelectorAll(".card").forEach(card => {
+        let name = card.querySelector("p").innerText;
+        let priceText = card.querySelectorAll("p")[1].innerText;
+        let price = priceText.replace("Price: ", "");
+        card.querySelector("button").addEventListener("click", () => {
+            addToCart(name, price);
+        });
+    });
+  </script>
+</body>
+</html>
